@@ -14,6 +14,7 @@ import { useShortcuts } from "./shortcuts";
 import Timeline from "./Timeline";
 import Toolbar from "./Toolbar";
 import TopBar from "./TopBar";
+import { useAutosave } from "./useAutosave";
 import Welcome from "./Welcome";
 
 // WebGL only exists in the browser
@@ -62,6 +63,7 @@ function DropZone({ children }: { children: ReactNode }) {
 
 export default function Editor() {
   useShortcuts();
+  useAutosave();
   const panels = useEditorStore((state) => state.panels);
   const sheet = useEditorStore((state) => state.sheet);
   const { setSheet } = useEditorStore.getState();
