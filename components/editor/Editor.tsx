@@ -14,6 +14,7 @@ import { useShortcuts } from "./shortcuts";
 import Timeline from "./Timeline";
 import Toolbar from "./Toolbar";
 import TopBar from "./TopBar";
+import Tour from "./Tour";
 import { useAutosave } from "./useAutosave";
 import Welcome from "./Welcome";
 
@@ -106,6 +107,7 @@ export default function Editor() {
         </nav>
       </div>
       <Dialogs />
+      <Tour />
     </DropZone>
   );
 }
