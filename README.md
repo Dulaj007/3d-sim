@@ -1,217 +1,81 @@
-![ThreeJS Layout Tool](https://jpcdn.it/img/f574c6e844a7ae68aa82f5640be7c05c.png)
+# Three.js Layout Tool
 
-# ThreeJS Layout Tool
+[![CI](https://github.com/Dulaj007/3d-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/Dulaj007/3d-sim/actions/workflows/ci.yml)
 
-## 🧠 Description
+A 3D scene editor that runs in the browser. Drop in models, arrange them, animate them with keyframes, and take the
+result with you as a 3D file, a picture or React Three Fiber code.
 
-**ThreeJS Layout Tool** is a web-based 3D scene editor built for creating, arranging, and visualizing layouts directly in the browser. It is designed to provide an interactive HUD-like interface where users can place, manipulate, and preview 3D models in real time.
+**[Open the editor](https://threejs-sim.ydulaj.com)** · [Guide](https://threejs-sim.ydulaj.com/documentation)
 
-The tool is especially useful for:
-- Rapid 3D scene prototyping  
-- Layout design and visualization  
-- Interactive simulations  
-- Game/environment planning  
+![Two butterflies circle a branch while the playhead runs over their keyframes](docs/images/animation.webp)
 
----
+## What it does
 
-## ⚙️ Tech Stack
+- **Models:** `.glb`, `.gltf` with its extra files, `.obj`, and six simple shapes. Drop them anywhere.
+- **Placement:** move, rotate and scale with handles, in even steps, or with exact numbers. Undo and redo for everything.
+- **Animation:** keyframes on a timeline, with three kinds of movement. The camera can fly along.
+- **Light:** ten environments, or your own `.hdr` and `.exr` files.
+- **Export:** a project file, a `.glb` with the animation, a 2560 px picture, or code to paste.
+- **Private:** files stay on your device. The last scene is still there after a reload.
 
-This project is built using modern web technologies:
+| Start | Export |
+| --- | --- |
+| ![Start screen with a place to drop files](docs/images/start.webp) | ![Export menu with project, 3D file, picture and code](docs/images/export.webp) |
 
-- **Next.js** – React framework for production-ready apps  
-- **TypeScript** – Strongly typed JavaScript  
-- **Tailwind CSS** – Utility-first styling  
-- **Three.js** – 3D rendering engine  
-- **@react-three/fiber** – React renderer for Three.js  
-- **@react-three/drei** – Useful helpers for R3F  
+It also works on phones and tablets:
 
----
+<p>
+  <img src="docs/images/phone-objects.webp" width="240" alt="List of objects on a phone">
+  <img src="docs/images/phone-inspector.webp" width="240" alt="Inspector on a phone">
+  <img src="docs/images/phone-timeline.webp" width="240" alt="Timeline on a phone">
+</p>
 
-## 📦 Dependencies
+## Shortcuts
 
-Main dependencies used in this project:
+| Key | Action | Key | Action |
+| --- | --- | --- | --- |
+| `W` `E` `R` | Move, rotate, scale | `K` | Add keyframe |
+| `S` | Even steps | `Space` | Play or pause |
+| `F` | Show in the middle | `Ctrl` `Z` | Undo |
+| `Ctrl` `D` | Duplicate | `?` | All shortcuts |
 
-- `next`
-- `react`
-- `react-dom`
-- `three`
-- `@react-three/fiber`
-- `@react-three/drei`
-- `tailwindcss`
-- `typescript`
+## Run it on your computer
 
-> You can find the full list in `package.json`.
-
----
-
-## 🚀 Getting Started
-
-Follow these steps to run the project locally:
-
-### 1. Clone the repository
+Needs Node.js 22.
 
 ```bash
 git clone https://github.com/Dulaj007/3d-sim.git
-```
-### 2. Navigate into the project
-
-```bash
 cd 3d-sim
-```
-
-### 3. Install dependencies
-   
-```bash
 npm install
-```
-### 4. Run the development server
-
-```bash
 npm run dev
 ```
-### 5. Open in browser
 
-```bash
-http://localhost:3000
+Then open http://localhost:3000.
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Builds the page |
+| `npm run lint` | Checks the code style |
+| `npm run typecheck` | Checks the types |
+| `npm test` | Tests animation, undo and project files |
+
+The name and the GitHub link can be changed with `NEXT_PUBLIC_APP_NAME` and `NEXT_PUBLIC_GITHUB_URL`.
+
+## How it is built
+
+```text
+app/                 Editor page, guide, colors and fonts
+components/editor/   Panels, timeline, toolbar, dialogs, shortcuts
+components/scene/    Everything inside the 3D view
+components/ui/       Buttons, number field, dialog
+lib/                 Animation, import, export, project files, autosave
+store/               Scene with undo, state of the editor, playback
+tests/               Unit tests
 ```
 
-## ✨ Features
+- The scene is plain data (`lib/types.ts`), so undo, autosave and the project file all use the same object.
+- Playback changes the 3D objects directly. React does not render again for every frame.
+- The view is only drawn when something changes, which saves battery.
+- The Studio light is built in the browser. The other environments are downloaded when they are chosen.
 
-### 🧱 Core 3D Editing
-
-- Upload and place **multiple 3D models** into the scene  
-- Freely **move, rotate, and scale** each model  
-- Real-time updates for precise layout control  
-- Designed for intuitive drag-and-adjust workflows  
-
----
-
-### 🌍 Environment Controls
-
-- Switch between different **environment presets** (e.g. forest, studio, HDRI lighting)  
-- Support for **custom environment maps**  
-- **Camera controls**:
-  - Orbit, zoom, and pan freely  
-  - Option to **lock camera position** for consistent viewing  
-
----
-
-### 🎬 Animation System (Save Points)
-
-- Create animations using a **save point system**  
-- Store multiple states of a model including:
-  - Position  
-  - Rotation  
-  - Scale  
-- Each save point acts like a **keyframe**  
-- Enables smooth transitions and scene-based animations  
-
----
-
-### 💾 Saving System
-
-- Export the entire scene as a **single JSON file**  
-- Includes:
-  - All models and their transforms  
-  - All animation save points  
-  - Camera position and settings  
-- Allows full scene reconstruction at any time  
-
----
-
-### 🧩 Inspector Panel
-
-- Displays details of the **selected object**  
-- Shows real-time values for:
-  - Position  
-  - Rotation  
-  - Scale  
-- Also includes **world camera data** for reference and debugging  
-
----
-
-### 📂 Object Panel
-
-- Lists all **imported models** in the scene  
-- Displays all **saved animation points**  
-- Enables quick selection and navigation between objects  
-- Helps manage complex scenes efficiently  
-
----
-
-## 🧪 Test Case – Scene Export & Reconstruction Accuracy ([#20](../../issues/20))
-
-![Editor View](https://jpcdn.it/img/f574c6e844a7ae68aa82f5640be7c05c.png)
-
-### 📌 Objective
-
-To verify that the **exported JSON data** (including model transforms and camera data) accurately reproduces the same scene when reloaded.
-
----
-
-### 🧱 Test Scenario
-
-In this test, we used the editor to:
-
-- Add **two butterfly models**
-- Add a **tree stick model**
-- Adjust their:
-  - Position  
-  - Rotation  
-  - Scale  
-- Set a specific **camera view**
-- Save all coordinates and configurations  
-
-The above image represents the **editor view**, where the scene was manually arranged.
-
----
-
-### 💾 Step 1 – Export Scene
-
-- Export the scene as a **JSON file**
-- This file contains:
-  - Model data (position, rotation, scale)
-  - Camera position and rotation
-  - All relevant scene configuration  
-
----
-
-### 🔁 Step 2 – Recreate Scene from JSON
-
-Using the exported JSON data:
-
-- A new test scene was created
-- The same models were loaded:
-  - Two butterflies  
-  - One tree stick  
-- Applied:
-  - Exact transform values (position, rotation, scale)  
-  - Same camera data  
-
----
-
-### 🔍 Step 3 – Validation
-
-The recreated scene was visually compared with the original editor scene.
-
-![Reconstructed Scene](https://jpcdn.it/img/small/ac5c190c2f3ac052cd8a6dcdd69fee22.png)
-
----
-
-### ✅ Result
-
-- The reconstructed scene **perfectly matches** the original editor view  
-- Model placements, orientations, and scale are identical  
-- Camera perspective is also consistent  
-
----
-
-### 🎯 Conclusion
-
-This test confirms that:
-
-- The **export system is accurate and reliable**  
-- Scene data can be safely stored and reused  
-- The tool supports **full scene reconstruction from JSON** without loss of fidelity  
-
----
+Built with Next.js 16, React 19, three.js, React Three Fiber, drei, zustand and Tailwind CSS 4.
